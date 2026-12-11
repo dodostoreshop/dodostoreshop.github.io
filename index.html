@@ -383,8 +383,11 @@ var PRODUCTS = [
   var ready = digits.length >= 8 && !/0{5,}$/.test(digits);
   var NOTE = "الرقم لسه مش متظبط — افتحي الملف وحطي رقم الواتساب في أول سطر (WHATSAPP_NUMBER).";
 
+  var isMobile = /Android|iPhone|iPad|iPod|Windows Phone|IEMobile|Mobile/i.test(navigator.userAgent);
   function waLink(msg) {
-    return "https://wa.me/" + digits + "?text=" + encodeURIComponent(msg || "السلام عليكم، عايزة أطلب من دودو ستور.");
+    var text = encodeURIComponent(msg || "السلام عليكم، عايزة أطلب من دودو ستور.");
+    if (isMobile) return "whatsapp://send?phone=" + digits + "&text=" + text;
+    return "https://wa.me/" + digits + "?text=" + text;
   }
   function pretty(n) {
     if (n.indexOf("20") === 0 && n.length === 12) return "+20 " + n.slice(2, 5) + " " + n.slice(5, 8) + " " + n.slice(8);
